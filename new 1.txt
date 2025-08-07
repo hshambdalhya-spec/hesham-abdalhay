@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>لعبة حجر ورقة مقص</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+      direction: rtl;
+    }
+    h1 {
+      color: #333;
+    }
+    .choices button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    #result {
+      font-size: 24px;
+      margin-top: 20px;
+      color: #007700;
+    }
+  </style>
+</head>
+<body>
+  <h1>لعبة حجر ورقة مقص</h1>
+  <div class="choices">
+    <button onclick="play('حجر')">🪨 حجر</button>
+    <button onclick="play('ورقة')">📄 ورقة</button>
+    <button onclick="play('مقص')">✂️ مقص</button>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    function play(playerChoice) {
+      const choices = ['حجر', 'ورقة', 'مقص'];
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+      let result = '';
+      if (playerChoice === computerChoice) {
+        result = `تعادل! اخترت ${playerChoice} والكمبيوتر اختار ${computerChoice}`;
+      } else if (
+        (playerChoice === 'حجر' && computerChoice === 'مقص') ||
+        (playerChoice === 'ورقة' && computerChoice === 'حجر') ||
+        (playerChoice === 'مقص' && computerChoice === 'ورقة')
+      ) {
+        result = `🎉 فزت! اخترت ${playerChoice} والكمبيوتر اختار ${computerChoice}`;
+      } else {
+        result = `😢 خسرت! اخترت ${playerChoice} والكمبيوتر اختار ${computerChoice}`;
+      }
+
+      document.getElementById('result').textContent = result;
+    }
+  </script>
+</body>
+</html>
